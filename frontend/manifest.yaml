@@ -143,11 +143,11 @@ spec:
             cpu: "75m"
             memory: "256Mi"
         volumeMounts:
-        - name: nginx-Config 
+        - name: nginx-config 
           mountPath: /etc/nginx/nginx.conf 
           subPath: nginx.conf 
       volumes:
-      - name: nginx-Config
+      - name: nginx-config
         configMap:
           name: frontend
 
