@@ -162,7 +162,7 @@ spec:
 #this service will go and the pods with below selector labels
   selector:
     project: roboshop
-    component: roboshop
+    component: frontend
     tier: frontend
   ports:
     - protocol: TCP
