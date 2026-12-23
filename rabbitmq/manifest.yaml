@@ -57,7 +57,7 @@ spec:
 #this service will go and the pods with below selector labels
   selector:
     project: roboshop
-    component: roboshop
+    component: rabbitmq
     tier: db
   ports:
     - protocol: TCP

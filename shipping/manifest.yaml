@@ -69,7 +69,7 @@ spec:
 #this service will go and the pods with below selector labels
   selector:
     project: roboshop
-    component: roboshop
+    component: shipping
     tier: backend
   ports:
   - protocol: TCP
