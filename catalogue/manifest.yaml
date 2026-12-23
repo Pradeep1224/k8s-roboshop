@@ -47,13 +47,13 @@ spec:
           httpGet:
             path: /health
             port: liveness-port
-          failuerThreshold: 1 #30 times
+          failuerThreshold: 1 
           periodSeconds: 10
           readinessProbe:
           httpGet:
             path: /health
             port: liveness-port
-          failuerThreshold: 30 #30 times
+          failuerThreshold: 1 
           periodSeconds: 10
           initialDelaySeconds: 5 # after startup, it waits for 5 seconds
         envFrom:
