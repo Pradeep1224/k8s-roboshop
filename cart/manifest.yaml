@@ -1,5 +1,5 @@
 
-apiversion: v1
+apiVersion: v1
 kind: ConfigMap
 metadata:
   name: cart
@@ -37,8 +37,8 @@ spec:
       - name: cart
         image: pradeep62/cart:1.0.0
         envFrom:
-          ConfigMapRef:
-          - name: cart
+        - ConfigMapRef:
+            name: cart
         resources: 
           requests: 
             cpu: "50m"
@@ -48,7 +48,7 @@ spec:
             memory: "256Mi"
 
 ---
-apiversion: v1
+apiVersion: v1
 kind: Service
 metadata: 
   name: cart
