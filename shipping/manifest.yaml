@@ -47,7 +47,7 @@ spec:
       - name: shipping
         image: pradeep62/shipping:1.0.0
         envFrom:
-        - ConfigMapRef:
+        - configMapRef:
             name: shipping
         - SecretRef:
             name: shipping
