@@ -34,28 +34,28 @@ spec:
       containers:
       - name: catalogue
         image: pradeep62/catalogue:1.0.0
-        # ports:
-        # - name: liveness-port
-        #   containerPor: 8080
-        # startupProbe:
-        #   httpGet:
-        #     path: /health
-        #     port: liveness-port
-        #   failuerThreshold: 30 #30 times
-        #   periodSeconds: 10 
-        # livenessProbe:
-        #   httpGet:
-        #     path: /health
-        #     port: liveness-port
-        #   failuerThreshold: 30 #30 times
-        #   periodSeconds: 10
-        #   readinessProbe:
-        #   httpGet:
-        #     path: /health
-        #     port: liveness-port
-        #   failuerThreshold: 30 #30 times
-        #   periodSeconds: 10
-        #   initialDelaySeconds: 5 # after startup, it waits for 5 seconds
+        ports:
+        - name: liveness-port
+          containerPor: 8080
+        startupProbe:
+          httpGet:
+            path: /health
+            port: liveness-port
+          failuerThreshold: 30 #30 times
+          periodSeconds: 10 
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: liveness-port
+          failuerThreshold: 1 #30 times
+          periodSeconds: 10
+          readinessProbe:
+          httpGet:
+            path: /health
+            port: liveness-port
+          failuerThreshold: 30 #30 times
+          periodSeconds: 10
+          initialDelaySeconds: 5 # after startup, it waits for 5 seconds
         envFrom:
         - configMapRef:
             name: catalogue
