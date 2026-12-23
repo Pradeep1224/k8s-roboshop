@@ -38,7 +38,7 @@ spec:
         image: pradeep62/mysql:1.0.0
         envFrom:
         - secretRef:
-          name: mysql
+            name: mysql
         # resources: 
         #   requests: 
         #     cpu: "50m"
