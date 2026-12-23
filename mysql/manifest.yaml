@@ -1,0 +1,65 @@
+apiversion: v1
+kind: Secret
+metadata: 
+  name: mysql
+  namespace: roboshop
+type: Opaque
+data:
+  MYSQL_ALLOW_EMPTY_PASSWORD: "eWVzCg=="
+  
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+  namespace: roboshop
+  labels: 
+    project: roboshop
+    component: mysql
+    tier: db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      project: roboshop
+      component: mysql
+      tier: db
+      # POD definition
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: mysql
+        tier: db
+    spec:
+      containers:
+      - name: mysql
+        image: pradeep62/mysql:1.0.0
+        envFom:
+        - secretRef:
+          name: mysql
+        # resources: 
+        #   requests: 
+        #     cpu: "50m"
+        #     memory: "128Mi"
+        #   limits:
+        #     cpu: "75m"
+        #     memory: "256Mi"
+
+---
+apiversion: v1
+kind: Service
+metadata: 
+  name: mysql
+  namespace: roboshop
+spec: 
+#this service will go and the pods with below selector labels
+  selector:
+    project: roboshop
+    component: roboshop
+    tier: db
+  ports:
+    - protocol: TCP
+      port: 3306  #service port
+      targetPort: 3306 #container port

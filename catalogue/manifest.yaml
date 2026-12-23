@@ -1,0 +1,85 @@
+
+apiversion: v1
+kind: ConfigMap
+metadata:
+  name: catalogue
+  namespace: roboshop
+data:
+  MONGO_URL: mongodb://mongodb:27017/catalogue
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogue
+  namespace: roboshop
+  labels: 
+    project: roboshop
+    component: catalogue
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      project: roboshop
+      component: catalogue
+      tier: backend
+      # POD definition
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: catalogue
+        tier: backend
+    spec:
+      containers:
+      - name: catalogue
+        image: pradeep62/catalogue:1.0.0
+        # ports:
+        # - name: liveness-port
+        #   containerPor: 8080
+        # startupProbe:
+        #   httpGet:
+        #     path: /health
+        #     port: liveness-port
+        #   failuerThreshold: 30 #30 times
+        #   periodSeconds: 10 
+        # livenessProbe:
+        #   httpGet:
+        #     path: /health
+        #     port: liveness-port
+        #   failuerThreshold: 30 #30 times
+        #   periodSeconds: 10
+        #   readinessProbe:
+        #   httpGet:
+        #     path: /health
+        #     port: liveness-port
+        #   failuerThreshold: 30 #30 times
+        #   periodSeconds: 10
+        #   initialDelaySeconds: 5 # after startup, it waits for 5 seconds
+        envFrom:
+          ConfigMapRef:
+          - name catalogue
+        resources: 
+          requests: 
+            cpu: "50m"
+            memory: "128Mi"
+          limits:
+            cpu: "75m"
+            memory: "256Mi"
+
+---
+apiversion: v1
+kind: Service
+metadata: 
+  name: catalogue
+  namespace: roboshop
+spec: 
+#this service will go and the pods with below selector labels
+  selector:
+    project: roboshop
+    component: roboshop
+    tier: backend
+  ports:
+    - protocol: TCP
+      port: 8080   #service port
+      targetPort: 8080 #container port
