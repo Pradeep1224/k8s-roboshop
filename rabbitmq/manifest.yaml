@@ -36,7 +36,7 @@ spec:
       containers:
       - name: rabbitmq
         image: rabbitmq:3.13
-        envFom:
+        envFrom:
         - secretRef:
             name: rabbitmq
         # resources: 
