@@ -36,7 +36,7 @@ spec:
       containers:
       - name: mysql
         image: pradeep62/mysql:1.0.0
-        envFom:
+        envFrom:
         - secretRef:
           name: mysql
         # resources: 
@@ -57,7 +57,7 @@ spec:
 #this service will go and the pods with below selector labels
   selector:
     project: roboshop
-    component: roboshop
+    component: mysql
     tier: db
   ports:
     - protocol: TCP
