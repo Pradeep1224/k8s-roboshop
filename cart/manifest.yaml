@@ -37,7 +37,7 @@ spec:
       - name: cart
         image: pradeep62/cart:1.0.0
         envFrom:
-        - ConfigMapRef:
+        - configMapRef:
             name: cart
         resources: 
           requests: 
