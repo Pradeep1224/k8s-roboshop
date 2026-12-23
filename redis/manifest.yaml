@@ -34,7 +34,7 @@ spec:
             memory: "128Mi"
 
 ---
-apiversion: v1
+apiVersion: v1
 kind: Service
 metadata: 
   name: redis
