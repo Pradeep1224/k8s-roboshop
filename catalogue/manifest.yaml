@@ -1,6 +1,6 @@
 
-apiversion: v1
-kind: ConfigMap
+apiVersion: v1
+kind: configMap
 metadata:
   name: catalogue
   namespace: roboshop
@@ -57,8 +57,8 @@ spec:
         #   periodSeconds: 10
         #   initialDelaySeconds: 5 # after startup, it waits for 5 seconds
         envFrom:
-          ConfigMapRef:
-          - name catalogue
+          configMapRef:
+          - name: catalogue
         resources: 
           requests: 
             cpu: "50m"
@@ -68,7 +68,7 @@ spec:
             memory: "256Mi"
 
 ---
-apiversion: v1
+apiVersion: v1
 kind: Service
 metadata: 
   name: catalogue
