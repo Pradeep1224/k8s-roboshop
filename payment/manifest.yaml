@@ -1,18 +1,18 @@
 
-apiversion: v1
+apiVersion: v1
 kind: ConfigMap
 metadata:
   name: payment
   namespace: roboshop
 data:
-    CART_HOST: "cart"
-    CART_PORT: "8080"
-    USER_HOST: "user"
-    USER_PORT: "8080"
-    AMQP_HOST: "rabbitmq"
+  CART_HOST: "cart"
+  CART_PORT: "8080"
+  USER_HOST: "user"
+  USER_PORT: "8080"
+  AMQP_HOST: "rabbitmq"
 
 ---
-apiversion: v1
+apiVersion: v1
 kind: Secret
 metadata: 
   name: payment
@@ -50,10 +50,10 @@ spec:
       - name: payment
         image: pradeep62/payment:1.0.0
         envFrom:
-        - ConfigMapRef:
-          name: payment
-        - SecretRef:
-          name: payment
+        - configMapRef:
+            name: payment
+        - secretRef:
+            name: payment
         resources: 
           requests: 
             cpu: "50m"
@@ -63,7 +63,7 @@ spec:
             memory: "256Mi"
 
 ---
-apiversion: v1
+apiVersion: v1
 kind: Service
 metadata: 
   name: payment
